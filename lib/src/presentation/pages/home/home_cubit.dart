@@ -36,12 +36,12 @@ class HomeCubit extends Cubit<HomeState> {
     final dateMoodKey = StringUtils.getMoodKey(date: state.selectedDay);
     final List<Mood> moods = prefRepository.getMoods(dateMoodKey);
     final newMood = Mood(emoji: state.selectedEmoji!, note: note, date: DatetimeUtils.isToday(state.selectedDay, DateTime.now()) ? DateTime.now() : state.selectedDay);
-    moods.add(newMood);
+    moods.insert(0, newMood);
     prefRepository.setMoods(dateMoodKey, moods);
 
     final List<Emoji> emojis = [Emoji.terrible(status: false), Emoji.bad(status: false), Emoji.neutral(status: false), Emoji.happy(status: false), Emoji.awesome(status: false)];
     final allMoods = state.allMoods;
-    allMoods.add(newMood);
+    allMoods.insert(0, newMood);
     prefRepository.setMoods(PrefKeys.allMoods, allMoods);
     emit(state.copyWith(emojis: emojis, moods: [...moods], allMoods: [...allMoods], showLogMood: false, selectedEmoji: null));
   }
