@@ -149,11 +149,11 @@ class _HomePageState extends State<HomePage> {
                                   final randomColor = colors[day.day % colors.length]; // simple hash
 
                                   return Align(
-                                    alignment: Alignment.topCenter,
+                                    alignment: Alignment.bottomCenter,
                                     child: Container(
                                       width: 6,
                                       height: 6,
-                                      margin: const EdgeInsets.only(top: 2),
+                                      margin: const EdgeInsets.only(bottom: 7),
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         color: randomColor,
