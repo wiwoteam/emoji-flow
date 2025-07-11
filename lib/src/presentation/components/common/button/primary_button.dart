@@ -36,7 +36,7 @@ class PrimaryButton extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(40),
-        color: isEnable ? AppColors.mainColor : AppColors.mainColorOutline,
+        color: isEnable ? AppColors.mainColor : const Color.fromARGB(255, 235, 212, 161),
       ),
       child: ElevatedButton(
         onPressed: isEnable ? onPressed : () {},

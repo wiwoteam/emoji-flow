@@ -57,4 +57,5 @@ class HomeState extends Equatable {
   );
 
   String get calendarIcon => calendarFormat == CalendarFormat.week ? Assets.images.icCalendar : Assets.images.icBottomHalfRectangle;
+  bool get canSubmit => selectedEmoji != null && countWord > 0;
 }

@@ -9,6 +9,7 @@ import 'package:mid_journal/src/presentation/components/list_item/mood_list_item
 import 'package:mid_journal/src/presentation/pages/home/home_cubit.dart';
 import 'package:mid_journal/src/presentation/pages/home/home_state.dart';
 import 'package:mid_journal/src/utils/datetime_utils.dart';
+import 'package:mid_journal/src/utils/string_utils.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class HomePage extends StatefulWidget {
@@ -85,7 +86,7 @@ class _HomePageState extends State<HomePage> {
                             currentDay: DateTime.now(),
                             focusedDay: state.selectedDay,
                             selectedDayPredicate: (day) => isSameDay(day, state.selectedDay),
-                            eventLoader: (day) => state.allMoods.where((mood) => mood.date == day).toList(),
+                            eventLoader: (day) => state.allMoods.where((mood) => DatetimeUtils.isSameDay(day, mood.date)).toList(),
                             onDaySelected: (selectedDay, focusedDay) {
                               if (!isSameDay(state.selectedDay, selectedDay)) {
                                 _homeCubit.setSelectDay(selectedDay);
@@ -395,6 +396,7 @@ class _HomePageState extends State<HomePage> {
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
             child: PrimaryButton(
               text: 'Log mood',
+              isEnable: state.canSubmit,
               onPressed: () {
                 _homeCubit.addMood(note: _noteController.text);
                 _noteController.clear();

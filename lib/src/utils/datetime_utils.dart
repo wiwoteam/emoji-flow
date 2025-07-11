@@ -24,4 +24,11 @@ class DatetimeUtils {
         thiz.month == that.month &&
         thiz.day == that.day;
   }
+
+
+  static bool isSameDay(DateTime thiz, DateTime that) {
+    return thiz.year == that.year &&
+        thiz.month == that.month &&
+        thiz.day == that.day;
+  }
 }
