@@ -9,7 +9,6 @@ import 'package:mid_journal/src/presentation/components/list_item/mood_list_item
 import 'package:mid_journal/src/presentation/pages/home/home_cubit.dart';
 import 'package:mid_journal/src/presentation/pages/home/home_state.dart';
 import 'package:mid_journal/src/utils/datetime_utils.dart';
-import 'package:mid_journal/src/utils/string_utils.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class HomePage extends StatefulWidget {
@@ -67,7 +66,7 @@ class _HomePageState extends State<HomePage> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text("Mood Journal", style: Theme.of(context).textTheme.titleMedium,),
+                              Text("Emoji Flow", style: Theme.of(context).textTheme.titleMedium,),
                               InkWell(
                                 onTap: () {
                                   context.read<HomeCubit>().setState(state.copyWith(calendarFormat: state.calendarFormat == CalendarFormat.month ? CalendarFormat.week : CalendarFormat.month));
